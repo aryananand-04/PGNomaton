@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.manim-venv/
+.DS_Store
+.idea/
+.vscode/
+docs/animations/media/
+data/external/
+node_modules/
+package.json
+package-lock.json

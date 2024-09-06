@@ -1,0 +1,5 @@
+# The automata core and its tests use only the Python standard library.
+# These are for the tools in tools/.
+chess==1.11.2            # tools/validate_pgn.py
+yowasp-yosys==0.71.0.0.post1285   # tools/dfa_to_verilog.py --check
+pillow==11.0.0           # tools/frames_to_gif.py
