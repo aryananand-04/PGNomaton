@@ -279,16 +279,19 @@ def check(fsm_path: Path, m: Model) -> int:
     if yosys is None:
         print("Yosys not found. Install it with: pip install yowasp-yosys")
         return 1
+    # Yosys runs with the temp dir as its working directory and is given relative
+    # names: YoWASP mounts its own scratch dir over /tmp, which hides the host's /tmp.
+    fsm_path = fsm_path.resolve()
     with tempfile.TemporaryDirectory() as tmp:
         ref = Path(tmp) / "ref.v"
         ref.write_text(generate_reference(m))
         script = (
-            f"read_verilog {fsm_path}; read_verilog {ref}; "
+            f"read_verilog {fsm_path}; read_verilog {ref.name}; "
             "prep; "
             "miter -equiv -flatten -make_assert san_fsm_next san_fsm_ref_next miter; "
             "hierarchy -top miter; sat -verify -prove-asserts -show-ports miter"
         )
-        proof = subprocess.run(yosys + ["-q", "-p", script], capture_output=True, text=True)
+        proof = subprocess.run(yosys + ["-q", "-p", script], capture_output=True, text=True, cwd=tmp)
         proved = proof.returncode == 0
         print(("PROVED" if proved else "FAILED") + ": san_fsm_next == exhaustive DFA table for every state and all 256 bytes")
         if not proved:
@@ -297,8 +300,8 @@ def check(fsm_path: Path, m: Model) -> int:
 
         stat_file = Path(tmp) / "stat.txt"
         synth = subprocess.run(
-            yosys + ["-q", "-p", f"read_verilog {fsm_path}; synth_ice40 -top san_fsm; tee -q -o {stat_file} stat"],
-            capture_output=True, text=True)
+            yosys + ["-q", "-p", f"read_verilog {fsm_path}; synth_ice40 -top san_fsm; tee -q -o {stat_file.name} stat"],
+            capture_output=True, text=True, cwd=tmp)
         if synth.returncode != 0 or not stat_file.exists():
             print("Synthesis failed:", synth.stdout[-3000:], synth.stderr[-3000:])
             return 1
