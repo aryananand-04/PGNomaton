@@ -2,6 +2,8 @@
 
 Chess notation, read by automata built from scratch.
 
+**Live demo:** https://aryananand-04.github.io/PGNomaton/
+
 PGNomaton turns ordered regular expressions into a lexer for **PGN** (Portable Game Notation), the text format chess games are stored in. Every stage is implemented in this repository and shown in the browser:
 
 **regex → ε-NFA (Thompson) → DFA (subset construction) → minimal DFA (Moore) → maximal-munch scanner → pushdown automaton for nested variations**
