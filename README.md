@@ -8,9 +8,15 @@ PGNomaton turns ordered regular expressions into a lexer for **PGN** (Portable G
 
 **regex → ε-NFA (Thompson) → DFA (subset construction) → minimal DFA (Moore) → maximal-munch scanner → pushdown automaton for nested variations**
 
-<p align="center">
-  <img src="docs/assets/demo.gif" alt="PGNomaton demo: token spec, highlighted PGN, minimized DFA, step-by-step trace, and the PDA tab" width="900">
-</p>
+## Video demo
+
+[![Watch the PGNomaton video demo](docs/demo/overview.jpg)](docs/demo/overview.mp4)
+
+Follow a chess game from token definitions to a minimized DFA. The video steps through longest-match scanning and shows how the stack tracks nested variations.
+
+[Watch the 24-second demo](docs/demo/overview.mp4). [Annotated interface GIF](docs/assets/demo.gif).
+
+<sub>Music by Sascha Ende, “Happy Beats / Business Moves”, Vol. 9 (edited excerpt). [Source](https://ende.app/en) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
 
 > The browser runs the real Python implementation through Pyodide. There is no backend and no regex library or chess library behind the lexer. python-chess is used only by the offline validation script.
 
